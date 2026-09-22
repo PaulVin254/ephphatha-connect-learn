@@ -48,6 +48,12 @@ const formerStudents = [
     designation: "KSL Interpreter",
     image: "/former-student-marion.jpg",
   },
+  {
+    id: 4,
+    name: "Emmah Wakoli",
+    designation: "Community Advocate",
+    image: "/former-student-emmah.jpeg",
+  },
 ];
 
 export function HeroSection() {
