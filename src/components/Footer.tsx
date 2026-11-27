@@ -178,7 +178,7 @@ const Footer = () => {
               project and subsidiary division proudly operated under the
               corporate umbrella of{" "}
               <a
-                href="https://erisengineering.co.ke"
+                href="https://eris.co.ke/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-400 hover:text-red-400 underline transition-colors"
