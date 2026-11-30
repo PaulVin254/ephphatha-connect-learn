@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -138,7 +138,7 @@ const GodfatherOffer = ({
         title: "Could not submit right now",
         description: `${
           error instanceof Error ? error.message : "Please try again"
-        } — or message us directly on WhatsApp (+254 706 241 832).`,
+        } â€” or message us directly on WhatsApp (+254 717 297 022).`,
         variant: "destructive",
       });
     } finally {
@@ -151,7 +151,7 @@ const GodfatherOffer = ({
       icon: <Gift className="h-8 w-8 text-accent" />,
       title: "3 FREE Classes",
       description:
-        "Full immersion into our teaching style. Not a teaser—a complete experience.",
+        "Full immersion into our teaching style. Not a teaserâ€”a complete experience.",
       value: "Ksh 5,000 Value",
     },
     {
@@ -271,7 +271,7 @@ const GodfatherOffer = ({
                     className="bg-green-600 hover:bg-green-700 text-white"
                   >
                     <a
-                      href={`https://wa.me/254706241832?text=${encodeURIComponent(
+                      href={`https://wa.me/254717297022?text=${encodeURIComponent(
                         `Hi Paul, I'm ${submittedLead.name}. I just registered for the 3 free KSL classes on ephphathakenya.co.ke.`
                       )}`}
                       target="_blank"
@@ -368,7 +368,7 @@ const GodfatherOffer = ({
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="online">
-                            Online Classes (8:00 – 9:00 PM EAT)
+                            Online Classes (8:00 â€“ 9:00 PM EAT)
                           </SelectItem>
                           <SelectItem value="sunday">
                             Sunday In-Person (Adams Arcade, Nairobi)

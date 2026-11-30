@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Script from "next/script";
 import Providers from "@/components/Providers";
 import JsonLd from "@/components/JsonLd";
@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "Kenyan Sign Language (KSL) Courses in Nairobi & Online | 3 Free Classes — Ephphatha",
+      "Kenyan Sign Language (KSL) Courses in Nairobi & Online | 3 Free Classes â€” Ephphatha",
     template: "%s | Ephphatha Sign Language School",
   },
   description:
-    "Learn Kenyan Sign Language (KSL) online (8–9 PM EAT) or in-person every Sunday at Adams Arcade, Nairobi with native Deaf instructors. Start with 3 FREE trial classes. January, May & September intakes.",
+    "Learn Kenyan Sign Language (KSL) online (8â€“9 PM EAT) or in-person every Sunday at Adams Arcade, Nairobi with native Deaf instructors. Start with 3 FREE trial classes. January, May & September intakes.",
   keywords: [
     "Kenyan Sign Language course",
     "sign language courses in Kenya",
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/`,
     siteName: "Ephphatha Sign Language School",
     title:
-      "Kenyan Sign Language (KSL) Courses in Nairobi & Online | 3 Free Classes — Ephphatha",
+      "Kenyan Sign Language (KSL) Courses in Nairobi & Online | 3 Free Classes â€” Ephphatha",
     description:
-      "Learn Kenyan Sign Language from native Deaf instructors at Adams Arcade, Nairobi or live online (8–9 PM EAT). Try 3 classes FREE before you pay.",
+      "Learn Kenyan Sign Language from native Deaf instructors at Adams Arcade, Nairobi or live online (8â€“9 PM EAT). Try 3 classes FREE before you pay.",
     images: [
       {
         url: OG_IMAGE,
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "Kenyan Sign Language (KSL) Courses in Nairobi & Online | 3 Free Classes — Ephphatha",
+      "Kenyan Sign Language (KSL) Courses in Nairobi & Online | 3 Free Classes â€” Ephphatha",
     description:
       "Learn authentic KSL from native Deaf instructors in Nairobi or online. Try 3 classes FREE before enrolling.",
     images: [OG_IMAGE],
@@ -95,7 +95,7 @@ const organizationSchema = {
       image: OG_IMAGE,
       description:
         "Kenyan Sign Language (KSL) school led by native Deaf instructors from the Woodley Deaf Community in Adams Arcade, Nairobi, offering live evening online classes and Sunday in-person sessions.",
-      telephone: "+254706241832",
+      telephone: "+254717297022",
       email: "paul@ephphathakenya.co.ke",
       priceRange: "KES 6,500 - KES 10,000",
       address: {
@@ -137,7 +137,7 @@ const organizationSchema = {
       ],
       contactPoint: {
         "@type": "ContactPoint",
-        telephone: "+254706241832",
+        telephone: "+254717297022",
         contactType: "admissions",
         email: "paul@ephphathakenya.co.ke",
         availableLanguage: ["English", "Swahili", "Kenyan Sign Language"],

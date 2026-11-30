@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 
 const WHATSAPP_URL =
-  "https://wa.me/254706241832?text=Hi%20Paul%2C%20I%27d%20like%20to%20learn%20more%20about%20Kenyan%20Sign%20Language%20classes%20at%20Ephphatha.";
+  "https://wa.me/254717297022?text=Hi%20Paul%2C%20I%27d%20like%20to%20learn%20more%20about%20Kenyan%20Sign%20Language%20classes%20at%20Ephphatha.";
 const FREE_KSL_PDF_URL =
   "https://aojlbhvjvoxofdzzjrud.supabase.co/storage/v1/object/public/Learn%20Kenyan%20Sign%20Language%20in%201%20hour/Learn%20Kenyan%20Sign%20Language%20in%201%20hour%20(FREE).pdf";
 
@@ -73,10 +73,10 @@ const Footer = () => {
               <div className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-red-400 shrink-0" />
                 <a
-                  href="tel:+254706241832"
+                  href="tel:+254717297022"
                   className="text-sm text-slate-300 hover:text-red-400 transition-colors"
                 >
-                  +254 706 241 832
+                  +254 717 297 022
                 </a>
               </div>
             </div>
@@ -139,7 +139,7 @@ const Footer = () => {
               Ready to Start Your KSL Journey?
             </h4>
             <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
-              Start with 3 FREE trial classes — online (8:00–9:00 PM EAT) or in
+              Start with 3 FREE trial classes â€” online (8:00â€“9:00 PM EAT) or in
               person every Sunday at Adams Arcade, Nairobi.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -192,7 +192,7 @@ const Footer = () => {
 
           <div className="text-center md:text-right">
             <p className="text-slate-400 text-sm">
-              © {new Date().getFullYear()} Ephphatha Sign Language School. All
+              Â© {new Date().getFullYear()} Ephphatha Sign Language School. All
               rights reserved.
             </p>
             <p className="text-slate-500 text-xs mt-2">

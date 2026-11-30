@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -147,10 +147,10 @@ export function SiteHeader() {
                 <div className="mt-6 pt-6 border-t border-border">
                   <p className="text-sm text-muted-foreground mb-2">Call or WhatsApp:</p>
                   <a
-                    href="tel:+254706241832"
+                    href="tel:+254717297022"
                     className="text-foreground font-medium hover:text-red-600 transition-colors"
                   >
-                    +254 706 241 832
+                    +254 717 297 022
                   </a>
                 </div>
               </div>
@@ -162,10 +162,10 @@ export function SiteHeader() {
                   )}
                 >
                   <a
-                    href="tel:+254706241832"
+                    href="tel:+254717297022"
                     className="hover:text-red-600 transition-colors whitespace-nowrap"
                   >
-                    +254 706 241 832
+                    +254 717 297 022
                   </a>
                 </div>
                 <Button
