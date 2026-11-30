@@ -1,23 +1,25 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { CheckCircle, Users, Heart, Award } from "lucide-react";
-import communityImage from "@/assets/community-learning.jpg";
+import { scrollToFreeClassesForm } from "@/lib/scroll-utils";
 
 const Solution = () => {
   const benefits = [
     {
-      icon: <Users className="h-6 w-6 text-primary" />,
+      icon: <Users className="h-6 w-6 text-primary shrink-0" />,
       text: "Learn directly from native Deaf instructors from Woodley Deaf Community",
     },
     {
-      icon: <Heart className="h-6 w-6 text-primary" />,
+      icon: <Heart className="h-6 w-6 text-primary shrink-0" />,
       text: "Immerse yourself in authentic Deaf culture, not just sign vocabulary",
     },
     {
-      icon: <Award className="h-6 w-6 text-primary" />,
+      icon: <Award className="h-6 w-6 text-primary shrink-0" />,
       text: "Master real conversational KSL that Deaf people actually use",
     },
     {
-      icon: <CheckCircle className="h-6 w-6 text-primary" />,
+      icon: <CheckCircle className="h-6 w-6 text-primary shrink-0" />,
       text: "Build genuine confidence through community connection",
     },
   ];
@@ -63,7 +65,12 @@ const Solution = () => {
               </p>
             </div>
 
-            <Button variant="hero" size="lg" className="text-lg px-8 py-4">
+            <Button
+              variant="hero"
+              size="lg"
+              className="text-lg px-8 py-4"
+              onClick={scrollToFreeClassesForm}
+            >
               Experience Authentic KSL Today
             </Button>
           </div>
@@ -72,8 +79,9 @@ const Solution = () => {
           <div className="relative">
             <img
               src="/ephphatha-community.JPG"
-              alt="Community learning environment"
+              alt="Ephphatha Sign Language School community learning environment in Nairobi"
               className="rounded-2xl shadow-2xl w-full"
+              loading="lazy"
             />
             <div className="absolute -bottom-2 -right-2 sm:-bottom-4 sm:-right-4 lg:-bottom-6 lg:-right-6 bg-primary text-primary-foreground rounded-lg p-2 sm:p-4 lg:p-6 max-w-[150px] sm:max-w-[200px] lg:max-w-xs shadow-lg">
               <p className="font-semibold text-xs sm:text-sm lg:text-base leading-tight">

@@ -1,3 +1,6 @@
+"use client";
+
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -6,10 +9,10 @@ import {
   Clock,
   Users,
   Calendar,
-  CheckCircle,
   Monitor,
   MapPin,
   DollarSign,
+  ArrowRight,
 } from "lucide-react";
 
 const Courses = () => {
@@ -17,19 +20,19 @@ const Courses = () => {
     {
       level: "Level 1",
       days: "Wednesdays & Fridays",
-      time: "8:00 PM - 9:00 PM",
+      time: "8:00 PM - 9:00 PM EAT",
       fee: "Ksh 10,000",
     },
     {
       level: "Level 2",
       days: "Tuesdays & Saturdays",
-      time: "8:00 PM - 9:00 PM",
+      time: "8:00 PM - 9:00 PM EAT",
       fee: "Ksh 9,500",
     },
     {
       level: "Level 3",
       days: "Mondays & Thursdays",
-      time: "8:00 PM - 9:00 PM",
+      time: "8:00 PM - 9:00 PM EAT",
       fee: "Ksh 9,500",
     },
   ];
@@ -74,18 +77,27 @@ const Courses = () => {
             sessions. Our fee structure remains consistent across all learning
             modes, ensuring equal access to quality KSL education.
             <span className="block mt-2 text-red-600 font-semibold">
-              🎉 Start with 3 FREE trial classes - No payment required upfront!
+              Start with 3 FREE trial classes - No payment required upfront!
             </span>
           </p>
         </div>
 
         {/* Section 1: Online Classes */}
         <div className="mb-12">
-          <div className="flex items-center gap-3 mb-6">
-            <Monitor className="h-6 w-6 text-red-600" />
-            <h3 className="text-2xl font-bold">
-              Online Learning: Flexible & Convenient
-            </h3>
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div className="flex items-center gap-3">
+              <Monitor className="h-6 w-6 text-red-600" />
+              <h3 className="text-2xl font-bold">
+                Online Learning: Flexible & Convenient
+              </h3>
+            </div>
+            <Link
+              href="/online-ksl-classes/"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-600 hover:text-red-700"
+            >
+              Explore Online KSL Classes
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
           <Card className="border-red-100 bg-red-50/50">
@@ -125,11 +137,20 @@ const Courses = () => {
 
         {/* Section 2: In-Person Classes */}
         <div className="mb-12">
-          <div className="flex items-center gap-3 mb-6">
-            <MapPin className="h-6 w-6 text-purple-600" />
-            <h3 className="text-2xl font-bold">
-              Sunday In-Person Classes: Immersive & Community-Focused
-            </h3>
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div className="flex items-center gap-3">
+              <MapPin className="h-6 w-6 text-purple-600" />
+              <h3 className="text-2xl font-bold">
+                Sunday In-Person Classes: Immersive & Community-Focused
+              </h3>
+            </div>
+            <Link
+              href="/nairobi-sign-language-classes/"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-purple-700 hover:text-purple-800"
+            >
+              See Nairobi Campus Details
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
           <Card className="border-purple-100 bg-purple-50/50">
@@ -162,9 +183,18 @@ const Courses = () => {
 
         {/* Section 3: Fee Structure */}
         <div className="mb-12">
-          <div className="flex items-center gap-3 mb-6">
-            <DollarSign className="h-6 w-6 text-green-600" />
-            <h3 className="text-2xl font-bold">Investment in Your Fluency</h3>
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div className="flex items-center gap-3">
+              <DollarSign className="h-6 w-6 text-green-600" />
+              <h3 className="text-2xl font-bold">Investment in Your Fluency</h3>
+            </div>
+            <Link
+              href="/ksl-courses-fees/"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-green-700 hover:text-green-800"
+            >
+              Full Syllabus & Fee Breakdown
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
           <Card className="border-green-100 bg-green-50/50">
@@ -174,7 +204,7 @@ const Courses = () => {
               </CardTitle>
               <div className="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
                 <p className="text-red-700 font-semibold text-sm mb-1">
-                  ✨ Try Before You Pay!
+                  Try Before You Pay!
                 </p>
                 <p className="text-red-600 text-sm">
                   Get 3 FREE trial classes to experience our teaching method.
@@ -227,23 +257,32 @@ const Courses = () => {
                   Three Annual Intake Periods
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                  {["January", "May", "September"].map((month, index) => (
+                  {[
+                    { month: "January", tag: "Upcoming Intake" },
+                    { month: "May", tag: "3-Month Term" },
+                    { month: "September", tag: "3-Month Term" },
+                  ].map((intake) => (
                     <div
-                      key={index}
-                      className="bg-white rounded-lg p-4 border border-blue-100"
+                      key={intake.month}
+                      className={`bg-white rounded-lg p-4 border ${
+                        intake.month === "January"
+                          ? "border-blue-400 ring-2 ring-blue-100"
+                          : "border-blue-100"
+                      }`}
                     >
                       <div className="text-2xl font-bold text-blue-600 mb-1">
-                        {month}
+                        {intake.month}
                       </div>
                       <div className="text-sm text-muted-foreground">
-                        3-Month Term
+                        {intake.tag}
                       </div>
                     </div>
                   ))}
                 </div>
                 <p className="text-base text-muted-foreground mb-6">
                   Each term runs for 3 months with consistent quality
-                  instruction across all learning modes.
+                  instruction across all learning modes. Reserve your 3 free
+                  trial classes ahead of our upcoming January intake.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button
@@ -262,7 +301,7 @@ const Courses = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Download Full Schedule
+                      Download Free 1-Hour KSL Guide
                     </a>
                   </Button>
                 </div>

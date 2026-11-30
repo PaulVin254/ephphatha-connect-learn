@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -7,48 +9,7 @@ import { scrollToFreeClassesForm } from "@/lib/scroll-utils";
 const About = () => {
   const handleGetDirections = () => {
     const googleMapsLink = "https://maps.app.goo.gl/uLfxVu2AFN4teX736";
-    const schoolAddress = "Adams Arcade, Ngong Road, Nairobi, Kenya";
-
-    // Smart device detection
-    const isMobile =
-      /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-        navigator.userAgent,
-      );
-    const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
-    const isAndroid = /Android/.test(navigator.userAgent);
-
-    if (isMobile) {
-      // For mobile devices, try native apps first
-      if (isIOS) {
-        // iOS - Try Apple Maps first, then fallback to Google Maps
-        window.open(
-          `maps://maps.apple.com/?q=${encodeURIComponent(schoolAddress)}`,
-          "_blank",
-        );
-        // Fallback to Google Maps link after short delay
-        setTimeout(() => {
-          window.open(googleMapsLink, "_blank");
-        }, 1000);
-      } else if (isAndroid) {
-        // Android - Try Google Maps app with intent, then fallback to web
-        window.open(
-          `intent://maps.google.com/?q=${encodeURIComponent(
-            schoolAddress,
-          )}#Intent;scheme=https;package=com.google.android.apps.maps;end`,
-          "_blank",
-        );
-        // Fallback to Google Maps link after short delay
-        setTimeout(() => {
-          window.open(googleMapsLink, "_blank");
-        }, 1000);
-      } else {
-        // Other mobile devices - direct to Google Maps link
-        window.open(googleMapsLink, "_blank");
-      }
-    } else {
-      // Desktop - Open Google Maps link directly
-      window.open(googleMapsLink, "_blank");
-    }
+    window.open(googleMapsLink, "_blank", "noopener,noreferrer");
   };
 
   const values = [
@@ -141,8 +102,9 @@ const About = () => {
           <div className="relative rounded-2xl overflow-hidden shadow-xl">
             <img
               src="/class-ongoing.JPG"
-              alt="Students learning sign language in classroom setting"
+              alt="Students learning Kenyan Sign Language in classroom at Adams Arcade, Nairobi"
               className="w-full h-64 md:h-80 object-cover"
+              loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">
@@ -173,7 +135,7 @@ const About = () => {
                 <h3 className="text-lg md:text-xl font-semibold">Find Us</h3>
               </div>
               <p className="text-muted-foreground mb-4">
-                Adams Arcade, Ngong Road
+                Woodley Community Center, Adams Arcade, Ngong Road
                 <br />
                 Nairobi, Kenya
               </p>
@@ -186,7 +148,7 @@ const About = () => {
                 className="w-full"
                 onClick={handleGetDirections}
               >
-                Get Directions
+                Get Directions on Google Maps
               </Button>
             </CardContent>
           </Card>
@@ -202,11 +164,16 @@ const About = () => {
               <div className="space-y-2 text-muted-foreground mb-6">
                 <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
                 <p>Saturday: 10:00 AM - 3:00 PM</p>
-                <p>Sunday: Class hours only</p>
+                <p>Sunday: In-person classes 2:00 PM - 4:00 PM</p>
               </div>
               <div className="flex items-center gap-3 mb-4">
                 <Mail className="h-5 w-5 text-primary" />
-                <span className="text-sm">liturgye@gmail.com</span>
+                <a
+                  href="mailto:paul@ephphathakenya.co.ke"
+                  className="text-sm hover:text-primary underline-offset-4 hover:underline"
+                >
+                  paul@ephphathakenya.co.ke
+                </a>
               </div>
               <Button
                 variant="hero"

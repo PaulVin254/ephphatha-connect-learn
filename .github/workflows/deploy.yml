@@ -23,21 +23,33 @@ jobs:
         run: npm ci
 
       - name: Build project
-        env: # Required so Vite can bake these into the static bundle
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: npm run build
 
       - name: Deploy to Azure Storage
         uses: azure/CLI@v2
         with:
           inlineScript: |
-            # Upload the 'dist' folder to the '$web' container 
+            # Upload the Next.js static export 'out' folder to '$web'
             az storage blob upload-batch \
               --account-name ${{ secrets.AZURE_STORAGE_ACCOUNT }} \
               --destination '$web' \
-              --source dist/ \
+              --source out/ \
               --overwrite
+
+            # Upload extensionless HTML blobs for nested routes so both /route and /route/ resolve cleanly
+            find out -mindepth 2 -name 'index.html' | while read -r f; do
+              rel="${f#out/}"
+              route="${rel%/index.html}"
+              az storage blob upload \
+                --account-name ${{ secrets.AZURE_STORAGE_ACCOUNT }} \
+                --container-name '$web' \
+                --name "$route" \
+                --file "$f" \
+                --content-type "text/html; charset=utf-8" \
+                --overwrite
+            done
         env:
-          # This authenticates the Azure CLI step
           AZURE_STORAGE_KEY: ${{ secrets.AZURE_STORAGE_KEY }}

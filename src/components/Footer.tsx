@@ -1,31 +1,38 @@
+"use client";
+
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { scrollToFreeClassesForm } from "@/lib/scroll-utils";
-import {
-  Mail,
-  MapPin,
-  Phone,
-  MessageCircle,
-  Facebook,
-  Twitter,
-  Instagram,
-} from "lucide-react";
+import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
+
+const WHATSAPP_URL =
+  "https://wa.me/254706241832?text=Hi%20Paul%2C%20I%27d%20like%20to%20learn%20more%20about%20Kenyan%20Sign%20Language%20classes%20at%20Ephphatha.";
+const FREE_KSL_PDF_URL =
+  "https://aojlbhvjvoxofdzzjrud.supabase.co/storage/v1/object/public/Learn%20Kenyan%20Sign%20Language%20in%201%20hour/Learn%20Kenyan%20Sign%20Language%20in%201%20hour%20(FREE).pdf";
 
 const Footer = () => {
   const quickLinks = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Courses", href: "#courses" },
-    { label: "Free Classes", href: "#free-classes" },
-    { label: "Contact", href: "#free-classes" },
+    { label: "Home", href: "/" },
+    { label: "KSL Courses & Fees", href: "/ksl-courses-fees/" },
+    { label: "Online KSL Classes", href: "/online-ksl-classes/" },
+    { label: "Nairobi In-Person Classes", href: "/nairobi-sign-language-classes/" },
+    { label: "Claim 3 Free Classes", href: "/#free-classes" },
   ];
 
   const resources = [
-    { label: "KSL Basics Guide", href: "#" },
-    { label: "Class Schedule", href: "#" },
-    { label: "Student Portal", href: "#" },
-    { label: "Community Events", href: "#" },
-    { label: "FAQ", href: "#" },
+    { label: "KSL Guides & Articles", href: "/guides/", external: false },
+    { label: "Free 1-Hour KSL PDF", href: FREE_KSL_PDF_URL, external: true },
+    { label: "Student Portal", href: "https://learn.ephphathakenya.co.ke/", external: true },
+    { label: "Google Maps Directions", href: "https://maps.app.goo.gl/uLfxVu2AFN4teX736", external: true },
+    { label: "Frequently Asked Questions", href: "/#faq", external: false },
   ];
+
+  const handleFreeClassesClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const element = document.getElementById("free-classes");
+    if (element) {
+      e.preventDefault();
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
     <footer className="bg-slate-900 text-slate-100">
@@ -44,20 +51,33 @@ const Footer = () => {
 
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <MapPin className="h-5 w-5 text-red-400" />
-                <span className="text-sm text-slate-300">
-                  Adams Arcade, Ngong Road, Nairobi
-                </span>
+                <MapPin className="h-5 w-5 text-red-400 shrink-0" />
+                <a
+                  href="https://maps.app.goo.gl/uLfxVu2AFN4teX736"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-slate-300 hover:text-red-400 transition-colors"
+                >
+                  Woodley Community Center, Adams Arcade, Ngong Road, Nairobi
+                </a>
               </div>
               <div className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-red-400" />
-                <span className="text-sm text-slate-300">
-                  liturgye@gmail.com
-                </span>
+                <Mail className="h-5 w-5 text-red-400 shrink-0" />
+                <a
+                  href="mailto:paul@ephphathakenya.co.ke"
+                  className="text-sm text-slate-300 hover:text-red-400 transition-colors"
+                >
+                  paul@ephphathakenya.co.ke
+                </a>
               </div>
               <div className="flex items-center gap-3">
-                <Phone className="h-5 w-5 text-red-400" />
-                <span className="text-sm text-slate-300">+254 706 241 832</span>
+                <Phone className="h-5 w-5 text-red-400 shrink-0" />
+                <a
+                  href="tel:+254706241832"
+                  className="text-sm text-slate-300 hover:text-red-400 transition-colors"
+                >
+                  +254 706 241 832
+                </a>
               </div>
             </div>
           </div>
@@ -65,17 +85,17 @@ const Footer = () => {
           {/* Quick Links */}
           <div>
             <h4 className="text-lg font-semibold mb-4 text-slate-100">
-              Quick Links
+              Programs
             </h4>
-            <ul className="space-y-2">
-              {quickLinks.map((link, index) => (
-                <li key={index}>
-                  <a
+            <ul className="space-y-2.5">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
                     href={link.href}
                     className="text-slate-400 hover:text-red-400 transition-colors duration-200 text-sm"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -86,15 +106,26 @@ const Footer = () => {
             <h4 className="text-lg font-semibold mb-4 text-slate-100">
               Resources
             </h4>
-            <ul className="space-y-2">
-              {resources.map((resource, index) => (
-                <li key={index}>
-                  <a
-                    href={resource.href}
-                    className="text-slate-400 hover:text-red-400 transition-colors duration-200 text-sm"
-                  >
-                    {resource.label}
-                  </a>
+            <ul className="space-y-2.5">
+              {resources.map((resource) => (
+                <li key={resource.label}>
+                  {resource.external ? (
+                    <a
+                      href={resource.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-400 hover:text-red-400 transition-colors duration-200 text-sm"
+                    >
+                      {resource.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={resource.href}
+                      className="text-slate-400 hover:text-red-400 transition-colors duration-200 text-sm"
+                    >
+                      {resource.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -108,51 +139,55 @@ const Footer = () => {
               Ready to Start Your KSL Journey?
             </h4>
             <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
-              Join thousands of students who've transformed their lives through
-              authentic sign language learning.
+              Start with 3 FREE trial classes — online (8:00–9:00 PM EAT) or in
+              person every Sunday at Adams Arcade, Nairobi.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button
-                variant="cta"
-                size="lg"
-                className="px-8"
-                onClick={scrollToFreeClassesForm}
-              >
-                Claim Your 3 FREE Classes
+              <Button asChild variant="cta" size="lg" className="px-8">
+                <Link href="/#free-classes" onClick={handleFreeClassesClick}>
+                  Claim Your 3 FREE Classes
+                </Link>
               </Button>
               <Button
+                asChild
                 variant="outline"
                 size="lg"
                 className="px-8 bg-transparent border-slate-600 text-slate-300 hover:bg-slate-800 hover:text-slate-100"
               >
-                <MessageCircle className="h-5 w-5 mr-2" />
-                WhatsApp Us
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle className="h-5 w-5 mr-2" />
+                  WhatsApp Us
+                </a>
               </Button>
             </div>
           </div>
         </div>
 
-        {/* Social & Copyright */}
-        <div className="mt-12 pt-8 border-t border-slate-700 flex flex-col md:flex-row justify-between items-center">
-          <div className="flex items-center space-x-6 mb-4 md:mb-0">
-            <a
-              href="#"
-              className="text-slate-400 hover:text-red-400 transition-colors"
+        {/* Legal & Copyright */}
+        <div className="mt-12 pt-8 border-t border-slate-700 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-6 text-xs text-slate-400">
+            <Link
+              href="/privacy-policy/"
+              className="hover:text-red-400 transition-colors"
             >
-              <Facebook className="h-5 w-5" />
-            </a>
-            <a
-              href="#"
-              className="text-slate-400 hover:text-red-400 transition-colors"
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms-of-service/"
+              className="hover:text-red-400 transition-colors"
             >
-              <Twitter className="h-5 w-5" />
-            </a>
-            <a
-              href="#"
-              className="text-slate-400 hover:text-red-400 transition-colors"
+              Terms of Service
+            </Link>
+            <Link
+              href="/data-deletion/"
+              className="hover:text-red-400 transition-colors"
             >
-              <Instagram className="h-5 w-5" />
-            </a>
+              Data Deletion
+            </Link>
           </div>
 
           <div className="text-center md:text-right">
@@ -161,7 +196,7 @@ const Footer = () => {
               rights reserved.
             </p>
             <p className="text-slate-500 text-xs mt-2">
-              Designed with ❤️ by{" "}
+              Designed by{" "}
               <a
                 href="https://www.linkedin.com/in/paul-wakoli/"
                 className="text-red-400 hover:text-red-300 transition-colors"
@@ -173,7 +208,7 @@ const Footer = () => {
               , who learned KSL here, interpreted part-time, and now builds
               websites.
             </p>
-            <p className="text-slate-500 text-xs mt-4 max-w-lg ml-auto border-t border-slate-700/50 pt-4">
+            <p className="text-slate-500 text-xs mt-4 max-w-lg md:ml-auto border-t border-slate-700/50 pt-4">
               Ephphatha Sign Language School is a specialized educational
               project and subsidiary division proudly operated under the
               corporate umbrella of{" "}
