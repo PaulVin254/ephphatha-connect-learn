@@ -142,6 +142,16 @@ const organizationSchema = {
         email: "paul@ephphathakenya.co.ke",
         availableLanguage: ["English", "Swahili", "Kenyan Sign Language"],
       },
+      sameAs: [
+        "https://www.facebook.com/profile.php?id=100007004383095",
+      ],
+      knowsAbout: [
+        "Kenyan Sign Language (KSL)",
+        "Deaf Culture in Kenya",
+        "Online Sign Language Classes",
+        "Nairobi Sign Language Training",
+        "Kenyan Sign Language Certification",
+      ],
       parentOrganization: {
         "@type": "Organization",
         name: "Eris Engineering Ltd",
