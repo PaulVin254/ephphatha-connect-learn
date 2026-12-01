@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { trackEvent } from "@/lib/analytics";
 
 const N8N_LEAD_WEBHOOK_URL =
   "https://n8n.sitesync.tech/webhook/ephphatha-free-class";
@@ -112,6 +113,12 @@ const GodfatherOffer = ({
         }),
       }).catch(() => {
         // Non-blocking: lead is already saved safely in Supabase
+      });
+
+      trackEvent("generate_lead", {
+        method: "free_class_form",
+        preferred_class: payload.preferred_class,
+        level_of_interest: payload.level_of_interest,
       });
 
       toast({
@@ -276,6 +283,11 @@ const GodfatherOffer = ({
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent("whatsapp_click", {
+                          link_location: "post_submit_confirmation",
+                        })
+                      }
                     >
                       <MessageCircle className="h-5 w-5 mr-2" />
                       Message Paul on WhatsApp
@@ -286,6 +298,12 @@ const GodfatherOffer = ({
                       href={FREE_KSL_PDF_URL}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent("file_download", {
+                          file_name: "Learn-KSL-in-1-Hour.pdf",
+                          link_location: "post_submit_confirmation",
+                        })
+                      }
                     >
                       <FileText className="h-5 w-5 mr-2" />
                       Download Free 1-Hour KSL PDF

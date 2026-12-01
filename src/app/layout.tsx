@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Script from "next/script";
 import Providers from "@/components/Providers";
 import JsonLd from "@/components/JsonLd";
@@ -91,7 +91,7 @@ const organizationSchema = {
       "@id": `${SITE_URL}/#organization`,
       name: "Ephphatha Sign Language School",
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/ephphatha-logo.svg`,
+      logo: `${SITE_URL}/ephphatha-logo.png`,
       image: OG_IMAGE,
       description:
         "Kenyan Sign Language (KSL) school led by native Deaf instructors from the Woodley Deaf Community in Adams Arcade, Nairobi, offering live evening online classes and Sunday in-person sessions.",

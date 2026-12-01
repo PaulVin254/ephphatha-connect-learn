@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 
 const menuItems = [
   { name: "Courses & Fees", href: "/ksl-courses-fees/" },
@@ -18,7 +19,7 @@ export const Logo = ({ className }: { className?: string }) => {
   return (
     <div className={cn("flex items-center space-x-3", className)}>
       <img
-        src="/ephphatha-logo.svg"
+        src="/ephphatha-logo.png"
         alt="Ephphatha Sign Language School"
         className="h-8 w-auto"
         width={32}
@@ -148,6 +149,7 @@ export function SiteHeader() {
                   <p className="text-sm text-muted-foreground mb-2">Call or WhatsApp:</p>
                   <a
                     href="tel:+254717297022"
+                    onClick={() => trackEvent("phone_click", { link_location: "header" })}
                     className="text-foreground font-medium hover:text-red-600 transition-colors"
                   >
                     +254 717 297 022
@@ -163,6 +165,7 @@ export function SiteHeader() {
                 >
                   <a
                     href="tel:+254717297022"
+                    onClick={() => trackEvent("phone_click", { link_location: "header" })}
                     className="hover:text-red-600 transition-colors whitespace-nowrap"
                   >
                     +254 717 297 022

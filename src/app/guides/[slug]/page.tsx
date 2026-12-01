@@ -81,7 +81,7 @@ export default async function GuideArticlePage({
           name: "Ephphatha Sign Language School",
           logo: {
             "@type": "ImageObject",
-            url: `${SITE_URL}/ephphatha-logo.svg`,
+            url: `${SITE_URL}/ephphatha-logo.png`,
           },
         },
         mainEntityOfPage: {

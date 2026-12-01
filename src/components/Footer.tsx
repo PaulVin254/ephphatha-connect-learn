@@ -1,8 +1,9 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 const WHATSAPP_URL =
   "https://wa.me/254717297022?text=Hi%20Paul%2C%20I%27d%20like%20to%20learn%20more%20about%20Kenyan%20Sign%20Language%20classes%20at%20Ephphatha.";
@@ -74,6 +75,9 @@ const Footer = () => {
                 <Phone className="h-5 w-5 text-red-400 shrink-0" />
                 <a
                   href="tel:+254717297022"
+                  onClick={() =>
+                    trackEvent("phone_click", { link_location: "footer" })
+                  }
                   className="text-sm text-slate-300 hover:text-red-400 transition-colors"
                 >
                   +254 717 297 022
@@ -158,6 +162,9 @@ const Footer = () => {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("whatsapp_click", { link_location: "footer" })
+                  }
                 >
                   <MessageCircle className="h-5 w-5 mr-2" />
                   WhatsApp Us
