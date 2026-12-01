@@ -183,6 +183,12 @@ export default function OnlineKslClassesPage() {
                 <a href="#free-classes">Claim 3 FREE Online Classes</a>
               </Button>
               <Button asChild size="lg" variant="outline">
+                <Link href="/free-ksl-classes/">
+                  See How Free Classes Work
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
                 <Link href="/ksl-courses-fees/">
                   Compare All Fees & Levels
                   <ArrowRight className="h-4 w-4 ml-2" />

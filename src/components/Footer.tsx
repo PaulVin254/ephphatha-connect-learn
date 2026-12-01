@@ -13,10 +13,10 @@ const FREE_KSL_PDF_URL =
 const Footer = () => {
   const quickLinks = [
     { label: "Home", href: "/" },
+    { label: "Free KSL Classes", href: "/free-ksl-classes/" },
     { label: "KSL Courses & Fees", href: "/ksl-courses-fees/" },
     { label: "Online KSL Classes", href: "/online-ksl-classes/" },
     { label: "Nairobi In-Person Classes", href: "/nairobi-sign-language-classes/" },
-    { label: "Claim 3 Free Classes", href: "/#free-classes" },
   ];
 
   const resources = [
